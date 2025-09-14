@@ -1,0 +1,75 @@
+<style>
+  @media print {
+    .btn {
+      display: none;
+    }
+
+    .report_container {
+      margin-top: 0px;
+      /* page-break-before: always */
+    }
+    .page-break{
+       page-break-after: always;
+    }
+  }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<div class="container mb-5 report_container" id="report_container">
+  <h3 class="text-center mb-4">Products</h3>
+  <table class="table table-bordered table-hover text-center align-middle shadow-sm table-striped">
+    <thead class="thead-secondary">
+      <tr class="page-break">
+        <th class="align-middle fs-5">ID</th>
+        <th class="align-middle fs-5">Name</th>
+        <th class="align-middle fs-5">Unit</th>
+        <th class="align-middle fs-5">Price</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      <% if (data && data.length> 0) { %>
+        <% data.forEach(item=> { %>
+          <tr>
+            <td>
+              <%= item.id %>
+            </td>
+            <td class="text-left">
+              <%= item.name ? item.name.toUpperCase() + "  " + item.grade  : "" %>
+            </td>
+            <td class="text-left">
+              <%= item.unit ? item.unit.toUpperCase() : "" %>
+            </td>
+            <td class="text-left">
+              <%= item.unit ? item.price: "" %>
+            </td>
+          </tr>
+          <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="2" class="text-center text-muted">No raw materials available</td>
+              </tr>
+              <% } %>
+    </tbody>
+  </table>
+</div>
+<div class="d-flex justify-content-between container">
+  <button class="btn btn-dark" onclick="window.print()">Print</button>
+  <button class="btn btn-dark" id="Downlode">Download As Pdf</button>
+</div>
+
+<script>
+  const Downlode = document.getElementById("Downlode");
+  const report_container = document.getElementById("report_container");
+  Downlode.addEventListener("click", () => {
+    const opt = {
+      margin: [10, 5, 10, 5],
+      filename: 'Raw_Materials.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(report_container).save()
+  });
+</script>

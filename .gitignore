@@ -1,0 +1,18 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment variables
+.env
+
+# Electron build output
+dist/
+out/
+build/
+
+# macOS system files
+.DS_Store
+
+# Logs
+*.log

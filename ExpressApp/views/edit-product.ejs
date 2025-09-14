@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Product</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { background-color: #f8f9fa; }
+    .form-container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .form-title {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+    .btn-custom { min-width: 120px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <h2 class="form-title">Edit Product</h2>
+
+      <form id="searchForm" class="mb-4">
+        <div class="input-group">
+          <input type="number" class="form-control" id="searchId" placeholder="Enter Product ID" required>
+          <button type="submit" class="btn btn-dark">Fetch</button>
+        </div>
+      </form>
+
+      <form id="editForm" action="/update-product" method="POST" style="display:none;">
+        <input type="hidden" id="id" name="id">
+
+        <div class="mb-3">
+          <label for="product_name" class="form-label">Product Name</label>
+          <input type="text" class="form-control" id="product_name" name="product_name" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="unit" class="form-label">Unit</label>
+          <select class="form-select" id="unit" name="unit" required>
+            <option value="doz">doz</option>
+            <option value="6 pic">6 pieces</option>
+            <option value="single pi">single piece</option>
+          </select>
+        </div>
+
+        <h5 class="mt-4 mb-3">💲 Product Prices</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="priceA" class="form-label">Category A</label>
+            <input type="number" step="0.01" class="form-control" id="priceA" name="priceA" required>
+          </div>
+          <div class="col-md-6">
+            <label for="priceB" class="form-label">Category B</label>
+            <input type="number" step="0.01" class="form-control" id="priceB" name="priceB" required>
+          </div>
+          <div class="col-md-6">
+            <label for="priceBB" class="form-label">Category BB</label>
+            <input type="number" step="0.01" class="form-control" id="priceBB" name="priceBB" required>
+          </div>
+          <div class="col-md-6">
+            <label for="priceC" class="form-label">Category C</label>
+            <input type="number" step="0.01" class="form-control" id="priceC" name="priceC" required>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+          <a href="/edit-product" class="btn btn-secondary btn-custom">Cancel</a>
+          <button type="submit" class="btn btn-dark btn-custom">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const searchForm = document.getElementById("searchForm");
+    const editForm = document.getElementById("editForm");
+
+    searchForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("searchId").value;
+
+      try {
+        const res = await fetch(`/api/products/${id}`);
+        if (!res.ok) {
+          alert("Product not found!");
+          return;
+        }
+        const data = await res.json();
+        console.log(data)
+
+        document.getElementById("id").value = data.id;
+        document.getElementById("product_name").value = data.name;
+        document.getElementById("unit").value = data.unit;
+
+        document.getElementById("priceA").value = data.prices.A;
+        document.getElementById("priceB").value = data.prices.B;
+        document.getElementById("priceBB").value = data.prices.BB;
+        document.getElementById("priceC").value = data.prices.C;
+
+        editForm.style.display = "block";
+      } catch (error) {
+        console.error(error);
+        alert("Error fetching product.");
+      }
+    });
+  </script>
+</body>
+</html>

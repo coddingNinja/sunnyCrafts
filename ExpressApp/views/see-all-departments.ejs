@@ -1,0 +1,59 @@
+<style>
+  @media print {
+    .btn {
+      display: none;
+    }
+    .report_container {
+      margin-top: 0px;
+    }
+  }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<div class="container mb-5 report_container" id="report_container">
+  <h3 class="text-center mb-4">Departments</h3>
+  <table class="table table-bordered table-hover text-center align-middle shadow-sm table-striped">
+    <thead class="thead-secondary">
+      <tr>
+        <th class="align-middle fs-5">S.No</th>
+        <th class="align-middle fs-5">Department Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (departments && departments.length > 0) { %>
+        <% let serial = 1; %>
+        <% departments.forEach(dep => { %>
+          <tr>
+            <td><%= serial++ %></td>
+            <td class="text-left"><%= dep.name ? dep.name.toUpperCase() : "" %></td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr>
+          <td colspan="2" class="text-center text-muted">No departments available</td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="d-flex justify-content-between container">
+  <button class="btn btn-dark" onclick="window.print()">Print</button>
+  <button class="btn btn-dark" id="Download">Download As PDF</button>
+</div>
+
+<script>
+  const Download = document.getElementById("Download");
+  const report_container = document.getElementById("report_container");
+  Download.addEventListener("click", () => {
+    const opt = {
+      margin: [10, 5, 10, 5],
+      filename: 'Departments.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(report_container).save()
+  });
+</script>

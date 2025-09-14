@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Raw Material - Fixed UI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .expense-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        #expense-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .expense-form {
+            background: #f8f9fa;
+
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 2px solid #e9ecef;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #0f1112;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control,
+        .form-select {
+            margin-bottom: 1rem;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            padding: 0.75rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #070707;
+
+        }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .block-title {
+            font-weight: bold;
+            color: #495057;
+            font-size: 1.1rem;
+        }
+
+        .delete-button {
+            background: rgb(226, 16, 16);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .delete-button:hover {
+            background: #010101;
+        }
+
+        .autocomplete-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestion-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background: #f8f9fa;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+
+        .submit-btn {
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+        }
+
+
+        .d-none {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .expense-form {
+                padding: 1rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+
+        .autocomplete-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestion-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background: #f8f9fa !important;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item.selected {
+            background-color: #e3f2fd !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="expense-title">Sales</h1>
+
+    <div id="expense-container">
+        <div class="expense-form">
+            <form action="/sale-product" method="POST" class="form">
+                <div id="expense-block">
+                    <div class="form-group">
+
+                        <label for="Product_Name">Procut Name:</label>
+                        <div class="autocomplete-wrapper">
+                            <input type="text" name="Product_Name[]" class="form-control raw-input fw-bold"
+                                placeholder="Type Product Name" required>
+                            <div class="suggestions list-group d-none"></div>
+                        </div>
+                        <label for="Grade">Grade:</label>
+                        <select name="Grade[]" class="form-select" required>
+                            <option value="" selected hidden>Select grade</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="BB">BB</option>
+                            <option value="C">C</option>
+                        </select>
+                        <label for="Date">Date:</label>
+                        <input type="date" name="Date[]" class="form-control issue-date" required>
+
+                        <label for="Boxes" class="form-label">No of Boxes:</label>
+                        <input type="number" class="form-control" name="Boxes[]" placeholder="Enter Number Of Boxes"
+                            required>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button type="button" id="add-block" class="submit-btn btn-secondary">➕ Add Another Block</button>
+        <button type="submit" class="submit-btn btn-info">✅ Submit All</button>
+    </div>
+    <script src="/javascripts/Paking.js"></script>

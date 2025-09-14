@@ -1,0 +1,232 @@
+<style>
+  @media print {
+    .btn {
+      display: none;
+    }
+    .report_container {
+      margin-top: 0px;
+    }
+    
+    /* Page break controls */
+    .grade-section {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    
+    .grade-header {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    
+    table {
+      page-break-inside: auto;
+    }
+    
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+    
+    thead {
+      display: table-header-group;
+    }
+    
+    .grade-totals {
+      page-break-before: avoid;
+      break-before: avoid;
+    }
+    
+    .totals-summary {
+      page-break-before: auto;
+    }
+    
+    /* Force page break before certain grades if needed */
+    .grade-section:nth-of-type(3) {
+      page-break-before: auto;
+    }
+  }
+
+  .grade-section {
+    margin-bottom: 30px;
+    page-break-inside: avoid;
+  }
+  
+  .grade-header {
+    background: #000;
+    color: white;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  
+  .grade-totals {
+    background: #f5f5f5;
+    padding: 10px 15px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+  }
+  
+  .grade-total-item {
+    display: inline-block;
+    margin-right: 25px;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .totals-summary {
+    margin-top: 40px;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  .total-item {
+    display: flex;
+    gap: 20px;
+    min-width: 200px;
+    margin-bottom: 10px;
+  }
+  .total-label { width: 250px; color: #444; }
+  .total-value { color: #000; }
+  .grand-total {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 2px solid #333;
+    text-align: right;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #222;
+  }
+  .grand-total .grand-label { margin-right: 10px; color: #000; }
+  .grand-total .grand-value {
+    color: #000; 
+    font-size: 1.6rem;
+  }
+</style>
+
+<div class="container mb-5 report_container" id="report_container">
+  <h3 class="text-center mb-4">
+    Stock Movement Report (
+    <% if (startDate===endDate) { %>
+      <%= startDate %>
+    <% } else { %>
+      <%= startDate %> <span class="font-weight-bold">To</span> <%= endDate %>
+    <% } %>
+    )
+  </h3>
+
+  <% 
+    // Group data by grade
+    const gradeOrder = ['A', 'B', 'BB', 'C'];
+    const groupedData = {};
+    gradeOrder.forEach(grade => {
+      groupedData[grade] = stock_data.filter(item => item.grade === grade);
+    });
+
+    // Grand totals
+    let grandTotalOpening = 0, grandTotalPacked = 0, grandTotalSales = 0, grandTotalClosing = 0;
+  %>
+
+  <% gradeOrder.forEach(grade => { %>
+    <% if (groupedData[grade].length > 0) { %>
+      <div class="grade-section">
+        <div class="grade-header">Grade <%= grade %> Products</div>
+        
+        <table class="table table-bordered table-hover text-center">
+          <thead class="thead-light">
+            <tr>
+              <th>S.No</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Dozn</th>
+              <th>Opening Stock</th>
+              <th>Packed</th>
+              <th>Sales During Period</th>
+              <th>Closing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% 
+              let gradeSerial = 1;
+              let gradeTotalOpening = 0, gradeTotalPacked = 0, gradeTotalSales = 0, gradeTotalClosing = 0;
+            %>
+            <% groupedData[grade].forEach(item => { %>
+              <tr>
+                <td><%= gradeSerial++ %></td>
+                <td class="text-left"><%= item.productname %></td>
+                <td class="text-left"><%= item.price %></td>
+                <td class="text-left"><%= item.dozensperbox %></td>
+                <td><%= Number(item.openingpacked).toFixed(2) %></td>
+                <td><%= Number(item.packedquantity).toFixed(2) %></td>
+                <td><%= Number(item.salesquantity).toFixed(2) %></td>
+                <td><%= Number(item.closingpacked).toFixed(2) %></td>
+              </tr>
+              <% 
+                gradeTotalOpening += Number(item.openingpacked);
+                gradeTotalPacked += Number(item.packedquantity);
+                gradeTotalSales += Number(item.salesquantity);
+                gradeTotalClosing += Number(item.closingpacked);
+              %>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <div class="grade-totals">
+          <span class="grade-total-item"><strong>Grade <%= grade %> Totals:</strong></span>
+          <span class="grade-total-item">Opening: <strong><%= gradeTotalOpening.toFixed(2) %></strong></span>
+          <span class="grade-total-item">Packed: <strong><%= gradeTotalPacked.toFixed(2) %></strong></span>
+          <span class="grade-total-item">Sales: <strong><%= gradeTotalSales.toFixed(2) %></strong></span>
+          <span class="grade-total-item">Closing: <strong><%= gradeTotalClosing.toFixed(2) %></strong></span>
+        </div>
+
+        <% 
+          grandTotalOpening += gradeTotalOpening;
+          grandTotalPacked += gradeTotalPacked;
+          grandTotalSales += gradeTotalSales;
+          grandTotalClosing += gradeTotalClosing;
+        %>
+      </div>
+    <% } %>
+  <% }) %>
+
+  <!-- Overall Totals Summary -->
+  <div class="totals-summary">
+    <div class="total-item">
+      <span class="total-label">Total Opening Stock:</span>
+      <span class="total-value"><%= grandTotalOpening.toFixed(2) %> Boxes</span>
+    </div>
+    <div class="total-item">
+      <span class="total-label">Total Packed During Period:</span>
+      <span class="total-value"><%= grandTotalPacked.toFixed(2) %> Boxes</span>
+    </div>
+    <div class="total-item">
+      <span class="total-label">Total Sales During Period:</span>
+      <span class="total-value"><%= grandTotalSales.toFixed(2) %> Boxes</span>
+    </div>
+    <div class="grand-total">
+      <span class="grand-label">Total Closing Stock:</span>
+      <span class="grand-value"><%= grandTotalClosing.toFixed(2) %> Boxes</span>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between container">
+  <button class="btn btn-dark" onclick="window.print()">Print</button>
+  <button class="btn btn-dark" id="Download">Download As PDF</button>
+</div>
+
+<script>
+  const Download = document.getElementById("Download");
+  const report_container = document.getElementById("report_container");
+  Download.addEventListener("click", () => {
+    const opt = {
+      margin: [10, 5, 10, 5],
+      filename: 'Stock_Movement_Report.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+    };
+    html2pdf().set(opt).from(report_container).save()
+  });
+</script>

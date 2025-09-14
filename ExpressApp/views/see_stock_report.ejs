@@ -1,0 +1,153 @@
+<style>
+  @media print {
+    .btn {
+      display: none;
+    }
+
+    .report_container {
+      margin-top: 0px;
+      page-break-before: always
+    }
+  }
+
+  .totals-summary {
+    margin-top: 50px;
+    
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  .total-item {
+
+   display: flex;
+   gap :20px;
+    min-width: 200px;
+    margin-bottom: 20px;
+  }
+
+  .total-label {
+    color: #040404;
+    width: 250px;
+  }
+
+  .total-value {
+    color: #000;
+  }
+</style>
+
+<div class="container mb-5 report_container" id="report_container">
+  <h3 class="text-center mb-4">
+    Stock Report (
+    <% if (startDate===endDate) { %>
+      <%= startDate %>
+        <% } else { %>
+          <%= startDate %> <span class="font-weight-bold">To</span>
+            <%= endDate %>
+              <% } %>
+                )
+  </h3>
+
+
+
+  <!-- Stock Table -->
+  <table class="table table-bordered table-hover text-center align-middle shadow-sm">
+    <thead class="thead-secondary">
+      <tr>
+        <th rowspan="2" class="align-middle">S.No</th>
+        <th rowspan="2" class="align-middle">Description</th>
+        <th colspan="2" class="text-center">Opening</th>
+        <th colspan="2" class="text-center">Purchased</th>
+        <th colspan="2" class="text-center">Consumed</th>
+        <th colspan="2" class="text-center">Closing</th>
+      </tr>
+      <tr>
+        <th>Quantity</th>
+        <th>Value Rs:</th>
+        <th>Quantity</th>
+        <th>Value Rs:</th>
+        <th>Quantity</th>
+        <th>Value Rs:</th>
+        <th>Quantity</th>
+        <th>Value Rs:</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let serial=1; %>
+        <% data.forEach(item=> { %>
+          <tr>
+            <td>
+              <%= serial++ %>
+            </td>
+            <td class="text-left">
+              <%= item.raw_material %> (<%= item.unit %>)
+            </td>
+            <td>
+              <%= Number(item.opening_qty).toFixed(0) %>
+            </td>
+            <td>
+              <%= Number(item.opening_value).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(item.purchased_qty).toFixed(0) %>
+            </td>
+            <td>
+              <%= Number(item.purchased_value).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(item.consumed_qty).toFixed(0) %>
+            </td>
+            <td>
+              <%= Number(item.consumed_value).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(item.closing_qty).toFixed(0) %>
+            </td>
+            <td>
+              <%= Number(item.closing_value).toFixed(2) %>
+            </td>
+          </tr>
+          <% }) %>
+    </tbody>
+  </table>
+
+  <% let totalOpeningValue=0, totalPurchasedValue=0, totalConsumedValue=0, totalClosingValue=0; data.forEach(item=> {
+    totalOpeningValue += Number(item.opening_value || 0);
+    totalPurchasedValue += Number(item.purchased_value || 0);
+    totalConsumedValue += Number(item.consumed_value || 0);
+    totalClosingValue += Number(item.closing_value || 0);
+    });
+    %>
+
+    <!-- Simple Totals -->
+    <div class="totals-summary">
+      <div class="total-item"><span class="total-label">Total Opening Stock Value:</span> <span class="total-value">      Rs
+          <%= totalOpeningValue.toFixed(2) %></span></div>
+      <div class="total-item"><span class="total-label">Total Purchased Stock Value:</span> <span class="total-value">Rs
+          <%= totalPurchasedValue.toFixed(2) %></span></div>
+      <div class="total-item"><span class="total-label">Total Consumed Stock Value:</span> <span class="total-value">Rs
+          <%= totalConsumedValue.toFixed(2) %></span></div>
+      <div class="total-item"><span class="total-label">Total Closing Stock Value:</span> <span class="total-value">Rs
+          <%= totalClosingValue.toFixed(2) %></span></div>
+    </div>
+
+</div>
+
+<div class="d-flex justify-content-between container">
+  <button class="btn btn-dark" onclick="window.print()">Print</button>
+  <button class="btn btn-dark" id="Downlode">Download As PDF</button>
+</div>
+
+<script>
+  const Downlode = document.getElementById("Downlode");
+  const report_container = document.getElementById("report_container");
+  Downlode.addEventListener("click", () => {
+    const opt = {
+      margin: [10, 5, 10, 5],
+      filename: 'Stock_Report.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+    };
+    html2pdf().set(opt).from(report_container).save()
+  });
+</script>

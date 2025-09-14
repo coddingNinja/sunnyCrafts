@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Report</title>
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <link rel="stylesheet" href="/bootstrap-4.0.0-dist/css/bootstrap.min.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <div class="container my-5">
+    <h2 class="mb-4 text-center">Generate  Report</h2>
+
+    <form action="/generate-expense-spending-report"    method="post" class="border p-4 rounded bg-light shadow-sm">
+      <div class="form-group">
+        <label for="startDate">Starting Date</label>
+        <input type="date" id="startDate" name="startDate" class="form-control" required>
+      </div>
+
+      <div class="form-group">
+        <label for="endDate">Ending Date</label>
+        <input type="date" id="endDate" name="endDate" class="form-control" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Generate Report</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const endDateInput = document.getElementById("endDate");
+
+  const todayObj = new Date();
+  const year = todayObj.getFullYear();
+  const month = String(todayObj.getMonth() + 1).padStart(2, '0');
+  const day = String(todayObj.getDate()).padStart(2, '0');
+  const today = `${year}-${month}-${day}`;
+
+  endDateInput.setAttribute("max", today);
+});
+  </script>
+</body>
+</html>

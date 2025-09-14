@@ -1,0 +1,118 @@
+/* Center the form */
+#expense-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  max-height: 60%;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.expense-form {
+  width: 70%; 
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.block-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+}
+
+.delete-button {
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.delete-button:hover {
+  background: #ff3742;
+}
+.form-group:first-child .delete-button {
+  display: none;
+}
+
+.form-item {
+  width: 100%; 
+  padding: 8px;
+  font-size: 16px;
+  height: 30px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-group select{
+  height: 50px;
+}
+
+textarea.description {
+  resize: vertical;
+  height: 60px; 
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  background: white;
+  padding: 20px 0;
+
+}
+
+.submit-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #333;
+}
+
+.submit-btn:first-child:hover {
+  background: #8a8a8a;
+  color: #eee;
+}
+
+
+
+.submit-btn:last-child:hover {
+  background: #b6b6b6;
+}
+
+.expense-title{
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+#other{
+  display: none;
+}

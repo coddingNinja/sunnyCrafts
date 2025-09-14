@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sunny Ceramics - Dashboard</title>
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="/bootstrap-4.0.0-dist/js/bootstrap.min.js"></script>
+
+  <script src="/javascripts/homepage.js"></script>
+  <link rel="stylesheet" href="/bootstrap-4.0.0-dist/css/bootstrap.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+</head>
+<style>
+  @media print {
+    .print {
+      display: none;
+    }
+  }
+</style>
+
+<body class="d-flex flex-column min-vh-100 ">
+  <div class="container text-center my-4 print">
+    <h1 class="display-4">Sunny Craft</h1>
+    <p>
+      A simple and powerful desktop software to manage your ceramic factory's stock,
+      expenses, and daily transactions - all in one place.
+    </p>
+  </div>
+
+  <div class="bg-dark py-2 print">
+    <div class="container">
+      <ul class="nav justify-content-center">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="transactionsDropdown" role="button" 
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Raw Material
+          </a>
+          <div class="dropdown-menu" aria-labelledby="transactionsDropdown">
+            <a class="dropdown-item" href="/see-all-raw-materials">See All Raw Materials</a>
+            <a class="dropdown-item" href="/add-raw-material">Add New Raw Material</a>
+            <a class="dropdown-item" href="/edit-raw-material">Edit Raw Material</a>
+            <a class="dropdown-item" href="/issue-raw-material">Issue A raw Material</a>
+          </div>
+          
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="transactionsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Products
+          </a>
+          <div class="dropdown-menu" aria-labelledby="transactionsDropdown">
+            <a class="dropdown-item" href="/add-product">Add Product</a>
+            <a class="dropdown-item" href="/see-products">All products </a>
+            <a class="dropdown-item" href="/edit-product">Edit Product</a> 
+          </div>
+        </li>
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="transactionsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Packing
+          </a>
+          <div class="dropdown-menu" aria-labelledby="transactionsDropdown">
+            <a class="dropdown-item" href="/add-today-paking">Today Paking</a>
+          </div>
+        </li>
+       
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="transactionsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Expenses
+          </a>
+          <div class="dropdown-menu" aria-labelledby="transactionsDropdown">
+            <a class="dropdown-item" href="/add-today-expense">Add Expences</a>
+            <a class="dropdown-item" href="/espense-by-date">Expences By Date </a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="transactionsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Transactions
+          </a>
+          <div class="dropdown-menu" aria-labelledby="transactionsDropdown">
+            <a class="dropdown-item" href="/raw-material-transaction">purchase Material Transaction</a>
+            <a class="dropdown-item" href="/sales-transaction">Sales Transaction</a>
+            
+          </div>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="reportsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Reports
+          </a>
+          <div class="dropdown-menu" aria-labelledby="reportsDropdown">
+            <a class="dropdown-item" href="/sales-report">Sales Report</a>
+            <a class="dropdown-item" href="/stock/report">Stock Report</a>
+            <a class="dropdown-item" href="/expense-report">Expense  Report</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="reportsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Department
+          </a>
+          <div class="dropdown-menu" aria-labelledby="reportsDropdown">
+            <a class="dropdown-item" href="/add-department">Add Department</a>
+            <a class="dropdown-item" href="/see-departments">See All Department</a>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-light" href="#" id="settingsDropdown" role="button"
+            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Settings
+          </a>
+          <div class="dropdown-menu" aria-labelledby="settingsDropdown">
+            <a class="dropdown-item" href="/add-user">Add Users</a>
+            <button class="dropdown-item" id="logout">logout</button>
+            <!-- <a class="dropdown-item"  id="logout">logout</a> -->
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="flex-grow-1 container my-5">
+    <%- body %>
+  </main>
+
+  <footer class="footer text-center mt-auto">
+    <p class="mb-0">© <%= new Date().getFullYear() %> Sunny Craft. All rights reserved.</p>
+  </footer>
+</body>
+
+</html>

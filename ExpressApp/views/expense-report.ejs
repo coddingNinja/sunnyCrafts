@@ -1,0 +1,104 @@
+<style>
+  @media print {
+    .btn {
+      display: none;
+    }
+
+    .report_container {
+      margin-top: 0px;
+    }
+  }
+
+  .total-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .total-label {
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .total-box {
+    border: 1px solid #333;
+    padding: 10px 20px;
+    font-weight: bold;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    min-width: 120px;
+    text-align: right;
+    font-size: 16px;
+  }
+</style>
+
+<div class="container mb-5 report_container" id="report_container">
+  <h3 class="text-center mb-4">
+  Expense Report (
+  <% if (startDate === endDate) { %>
+    <%= startDate %>
+  <% } else { %>
+    <%= startDate %> <span class="font-weight-bold">To</span> <%= endDate %>
+  <% } %>
+  )
+</h3>
+  <table class="table table-bordered table-hover text-center align-middle shadow-sm table-striped">
+    <thead class="thead-secondary">
+      <tr>
+        <th class="align-middle fs-5">#</th>
+        <th class="align-middle fs-5">Description</th>
+        <th class="align-middle fs-5">Value Rs</th>
+        <th class="align-middle fs-5">Date</th>
+        <th class="align-middle fs-5">Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let total = 0; %>
+      <% if (data && data.length > 0) { %>
+        <% data.forEach((item, index) => { %>
+          <% total += parseFloat(item.value); %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td class="text-left"><%= item.desription %></td>
+            <td><%= item.value%></td>
+            <td><%= item.date %></td>
+            <td class="text-left"><%= item.note ? item.note : "" %></td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr>
+          <td colspan="5" class="text-center text-muted">No expenses found</td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <!-- Total outside label + box -->
+  <div class="total-wrapper">
+    <span class="total-label">Total:</span>
+    <div class="total-box"><%= total.toFixed(2) %> Rs</div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between container mt-5">
+  <button class="btn btn-dark" onclick="window.print()">Print</button>
+  <button class="btn btn-dark" id="Download">Download As PDF</button>
+</div>
+
+<script>
+  const Download = document.getElementById("Download");
+  const report_container = document.getElementById("report_container");
+
+  Download.addEventListener("click", () => {
+    const opt = {
+      margin: [10, 5, 10, 5],
+      filename: 'Expenses_Report.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(report_container).save();
+  });
+</script>

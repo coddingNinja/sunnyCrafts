@@ -1,0 +1,105 @@
+:root {
+    --bg-color: white;
+    --text-color: black;
+    --title-color: white;
+    --link-color: white;
+    --link-bg: rgba(0, 0, 0, 0.4);
+    --link-hover-bg: rgba(0, 0, 0, 0.2);
+    --link-hover-color: black;
+  }
+  
+  [data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --title-color: white;
+    --link-color: white;
+    --link-bg: rgba(255, 255, 255, 0.1);
+    --link-hover-bg: rgba(255, 255, 255, 0.3);
+    --link-hover-color: black;
+  }
+  body{
+    overflow: hidden;
+  }
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    background-size: cover;
+    
+  }
+  
+  .toggle-button {
+    float: right;
+    margin: 10px;
+    border-radius: 20%;
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: var(--link-bg);
+    color: var(--link-color);
+    border: none;
+  }
+  
+  .container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .title {
+    color: var(--title-color);
+    font-size: 48px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 2px 2px 5px #000;
+  }
+  
+  p {
+    color: var(--text-color);
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 40px;
+  }
+  
+  .menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .menu li a {
+    text-decoration: none;
+    color: var(--link-color);
+    font-weight: bold;
+    font-size: 18px;
+    background-color: var(--link-bg);
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+  }
+  
+  .menu li a:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-color);
+  }
+  .footer {
+
+    display: flex;
+    width: 100%;
+  justify-content: center;
+    align-items: start;
+    color: var(--text-color);
+    font-size: 14px;
+
+    position: absolute;
+    bottom: 0;
+    
+    
+  }

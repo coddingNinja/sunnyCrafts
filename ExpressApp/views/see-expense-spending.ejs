@@ -1,0 +1,220 @@
+<style>
+  @media print {
+    .btn {
+      display: none;
+    }
+
+    .report_container {
+      margin-top: 0px;
+    }
+  }
+
+  .totals-summary {
+    margin-top: 40px;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  .total-item {
+    display: flex;
+    gap: 20px;
+    min-width: 200px;
+    margin-bottom: 10px;
+  }
+
+  .total-label {
+    width: 250px;
+    color: #444;
+  }
+
+  .total-value {
+    color: #000;
+  }
+
+  .grand-total {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 2px solid #333;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #222;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .grand-total .grand-label {
+    margin-right: 10px;
+    color: #000;
+  }
+
+  .grand-total .grand-value {
+    color: #d9534f;
+    /* red highlight for amount */
+    font-size: 1.6rem;
+  }
+</style>
+
+<div class="container mb-5 report_container" id="report_container">
+  <h3 class="text-center mb-4">
+    Expense & Spending Report (
+    <% if (startDate===endDate) { %>
+      <%= startDate %>
+        <% } else { %>
+          <%= startDate %> <span class="font-weight-bold">To</span>
+            <%= endDate %>
+              <% } %>
+                )
+  </h3>
+
+  <!-- Raw Material Spending Table -->
+  <h5 class="mb-3">Raw Material Spending</h5>
+  <table class="table table-bordered table-hover text-center shadow-sm">
+    <thead class="thead-secondary">
+      <tr>
+        <th>S.No</th>
+        <th>Material</th>
+        <th>Issued Qty</th>
+        <th>Latest Price</th>
+        <th>Total Spending (Rs)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let serial=1; let totalRawSpending=0; %>
+        <% result_rm_spending.forEach(item=> { %>
+          <tr>
+            <td>
+              <%= serial++ %>
+            </td>
+            <td class="text-left">
+              <%= item.material_name %>
+            </td>
+            <td>
+              <%= Number(item.total_issued_qty).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(item.latest_price).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(item.total_spending).toFixed(2) %>
+            </td>
+          </tr>
+          <% totalRawSpending +=Number(item.total_spending); %>
+            <% }) %>
+    </tbody>
+  </table>
+
+  <!-- General Expenses Table -->
+  <h5 class="mb-3">General Expenses</h5>
+  <table class="table table-bordered table-hover text-center shadow-sm">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Description</th>
+        <th>Amount (Rs)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let serial2=1; let totalGeneral=0; %>
+        <% expence_within_dates.forEach(exp=> { %>
+          <tr>
+            <td>
+              <%= serial2++ %>
+            </td>
+            <td class="text-left">
+              <%= exp.desription %>
+            </td>
+            <td>
+              <%= Number(exp.value).toFixed(2) %>
+            </td>
+          </tr>
+          <% totalGeneral +=Number(exp.value); %>
+            <% }) %>
+    </tbody>
+  </table>
+
+  <!-- Packing Expenses Table -->
+  <h5 class="mb-3">Packing Expenses</h5>
+  <table class="table table-bordered table-hover text-center shadow-sm">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Packing Item</th>
+        <th>Boxes</th>
+        <th>Price Per Unit</th>
+        <th>Total (Rs)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let serial3=1; let totalPacking=0; %>
+        <% pakcing.forEach(pack=> { %>
+          <tr>
+            <td>
+              <%= serial3++ %>
+            </td>
+            <td class="text-left">
+              <%= pack.name %> (<%= pack.grade %>)
+            </td>
+            <td>
+              <%= Number(pack.total_boxes).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(pack.price).toFixed(2) %>
+            </td>
+            <td>
+              <%= Number(pack.total_value).toFixed(2) %>
+            </td>
+          </tr>
+          <% totalPacking +=Number(pack.total_value); %>
+            <% }) %>
+    </tbody>
+  </table>
+
+  <!-- Totals Summary -->
+  <div class="totals-summary">
+    <div class="total-item">
+      <span class="total-label">Total Raw Material Spending:</span>
+      <span class="total-value">Rs <%= totalRawSpending.toFixed(2) %></span>
+    </div>
+    <div class="total-item">
+      <span class="total-label">Total General Expenses:</span>
+      <span class="total-value">Rs <%= totalGeneral.toFixed(2) %></span>
+    </div>
+    <div class="total-item">
+      <span class="total-label">Total Packing Amount:</span>
+      <span class="total-value">Rs <%= totalPacking.toFixed(2) %></span>
+    </div>
+
+    <% let netProfit=(totalRawSpending + totalGeneral) - totalPacking; %>
+
+      <div class="grand-total">
+        <span class="grand-label">
+          <%= netProfit>= 0 ? "Loss:" : "Profit:" %>
+        </span>
+        <span class="grand-value">
+          Rs <%= Math.abs(netProfit).toFixed(2) %>
+        </span>
+      </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between container">
+  <button class="btn btn-dark" onclick="window.print()">Print</button>
+  <button class="btn btn-dark" id="Downlode">Download As PDF</button>
+</div>
+
+<script>
+  const Downlode = document.getElementById("Downlode");
+  const report_container = document.getElementById("report_container");
+  Downlode.addEventListener("click", () => {
+    const opt = {
+      margin: [10, 5, 10, 5],
+      filename: 'Expense_Spending_Report.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+    };
+    html2pdf().set(opt).from(report_container).save()
+  });
+</script>

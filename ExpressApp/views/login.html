@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="../public/bootstrap-4.0.0-dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      background-color: #fff;
+      color: #111;
+      border-radius: 1rem;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-control {
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    .btn-primary {
+      background-color: #111;
+      border-radius: 0.5rem;
+      border: none;
+      padding: 0.75rem;
+      width: 100%;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #333;
+    }
+
+    #loginAlert {
+      margin-top: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .header-text h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .header-text p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card text-center">
+    <div class="header-text mb-4">
+      <h1>Sunny Ceramics</h1>
+      <p>Manage your ceramic factory's stock, expenses, and daily transactions efficiently.</p>
+    </div>
+
+    <h3 class="card-title mb-3">Login</h3>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" class="form-control" id="username" placeholder="Enter username" required>
+      </div>
+
+      <div class="form-group mt-3">
+        <label for="password">Password</label>
+        <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary mt-4">Login</button>
+    </form>
+
+    <div id="loginAlert" class="alert alert-danger mt-3 d-none" role="alert">
+      Invalid username or password
+    </div>
+  </div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const form = document.getElementById('loginForm');
+    const alertBox = document.getElementById('loginAlert');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      ipcRenderer.send('login-attempt', { username, password });
+    });
+
+    ipcRenderer.on('login-response', (event, success, message) => {
+      if (success) {
+        alertBox.classList.add('d-none');
+      } else {
+        alertBox.textContent = message || 'Invalid username or password';
+        alertBox.classList.remove('d-none');
+      }
+    });
+  </script>
+
+</body>
+
+</html>

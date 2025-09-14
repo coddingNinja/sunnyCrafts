@@ -1,0 +1,42 @@
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+
+<link rel="stylesheet" href="/stylesheets/add-today-expense.css">
+<h1 class="expense-title">Add Today's Expense</h1>
+
+<div id="expense-container">
+  <div class="expense-form">
+    <form action="/today-expense" method="POST" class="form">
+      <div id="expense-block">
+        <div class="form-group">
+          <label for="expenseType">Expense Type :</label>
+          <select name="expenseType[]" id="Expense-Type" class="form-item" required>
+            <option value="" select hidden>Select</option>
+            <% if (categories && categories.length> 0) { %>
+              <% categories.name %>
+              <% categories.forEach(category=> { %>
+                <option value="<%= category.name %>">
+                  <%= category.name %>
+                </option>
+                <% }) %>
+                  <% } %>
+          </select>
+          <label for="expenseDate">Expense Date :</label>
+          <input type="date" name="expenseDate[]" id="Expense-Date" class="form-item" required>
+          <label for="expenseAmount">Expense Amount :</label>
+          <input type="number" name="expenseAmount[]" id="Expense-Amount" placeholder="Enter Amount" class="form-item"
+            min="0" required>
+          <label for="expenseDescription">Expense Description :</label>
+          <textarea name="expenseDescription[]" id="Expense-Description" placeholder="Enter Description"
+            class="form-item description"></textarea>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="button-container">
+  <button type="button" id="add-block" class="submit-btn">➕ Add Another Block</button>
+  <button type="submit" class="submit-btn">✅ Submit All</button>
+</div>
+<script src="/javascripts/add-expense.js"></script>
